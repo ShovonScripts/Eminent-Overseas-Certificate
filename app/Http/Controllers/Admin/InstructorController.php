@@ -10,7 +10,6 @@ use App\Models\Instructor;
 use App\Services\AdminActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class InstructorController extends Controller
@@ -78,12 +77,14 @@ class InstructorController extends Controller
 
     public function destroy(Instructor $instructor, AdminActivityLogger $logger): RedirectResponse
     {
-        $oldValues = $instructor->toArray();
+        abort_unless(request()->user()?->isSuperAdmin(), 403);
 
-        DB::transaction(function () use ($instructor) {
-            DB::table('certificate_instructor')->where('instructor_id', $instructor->id)->delete();
-            $instructor->delete();
-        });
+        if ($instructor->certificates()->withTrashed()->exists()) {
+            return back()->with('error', 'This instructor cannot be deleted because certificates are linked to them. Deactivate them instead.');
+        }
+
+        $oldValues = $instructor->toArray();
+        $instructor->delete();
 
         $logger->logDeleted('App\Models\Instructor', $instructor->id, $oldValues, request());
 

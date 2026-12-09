@@ -29,9 +29,9 @@ class VerifyController extends Controller
         $number = trim($validated['certificate_no']);
         $certificate = Certificate::where('certificate_no', $number)->first();
 
-        $this->log($request, $certificate, $number, $certificate ? $certificate->status->value : 'not_found');
+        if (! $certificate || $certificate->isDraft()) {
+            $this->log($request, $certificate, $number, 'not_found');
 
-        if (! $certificate) {
             return redirect()
                 ->route('verify.form')
                 ->withInput()
@@ -73,7 +73,6 @@ class VerifyController extends Controller
                 'pdf_path',
                 'pdf_sha256',
             ])
-            ->where('verification_code', $code)
             ->first();
 
         $result = match (true) {

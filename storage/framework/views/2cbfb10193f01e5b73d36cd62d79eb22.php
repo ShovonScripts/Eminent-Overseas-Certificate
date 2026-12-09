@@ -51,7 +51,7 @@
         .page {
             position: relative;
             z-index: 1;
-            padding: 9mm 16mm 6mm;
+            padding: 7.5mm 16mm 5mm;
         }
 
         .draft-overlay {
@@ -74,7 +74,7 @@
         }
 
         .header-logo {
-            height: 27mm;
+            height: 25mm;
             margin: 0 auto 0.6mm;
             text-align: center;
             font-size: 0;
@@ -83,7 +83,7 @@
 
         .header-logo img {
             width: auto;
-            height: 27mm;
+            height: 25mm;
             max-width: none;
             max-height: none;
             display: block;
@@ -321,7 +321,7 @@
         }
 
         .signature-space {
-            height: 10mm;
+            height: 7mm;
         }
 
         .signature-line {
@@ -355,7 +355,7 @@
         }
 
         .seal-wrap {
-            height: 26mm;
+            height: 23mm;
             margin: 0 auto;
             text-align: center;
             font-size: 0;
@@ -365,8 +365,8 @@
         .seal-img {
             width: auto;
             height: auto;
-            max-width: 45mm;
-            max-height: 26mm;
+            max-width: 42mm;
+            max-height: 23mm;
             display: block;
             margin: 0 auto;
         }
@@ -379,10 +379,10 @@
         }
 
         .instructor-title {
-            font-size: 7.6pt;
+            font-size: 7.2pt;
             color: #4A4235;
             margin-top: 0.15mm;
-            line-height: 10pt;
+            line-height: 9.2pt;
         }
 
         .instructor-mail {
@@ -425,7 +425,7 @@
         td.footer-qr {
             width: 22mm;
             padding-right: 4mm;
-            padding-top: 3mm;
+            padding-top: 1.5mm;
             text-align: center;
         }
 

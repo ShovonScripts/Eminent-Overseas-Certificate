@@ -10,7 +10,6 @@ use App\Models\Course;
 use App\Services\AdminActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class CourseController extends Controller
@@ -86,12 +85,14 @@ class CourseController extends Controller
 
     public function destroy(Course $course, AdminActivityLogger $logger): RedirectResponse
     {
-        $oldValues = $course->toArray();
+        abort_unless(request()->user()?->isSuperAdmin(), 403);
 
-        DB::transaction(function () use ($course) {
-            DB::table('certificates')->where('course_id', $course->id)->delete();
-            $course->delete();
-        });
+        if ($course->certificates()->withTrashed()->exists()) {
+            return back()->with('error', 'This course cannot be deleted because certificates are linked to it.');
+        }
+
+        $oldValues = $course->toArray();
+        $course->delete();
 
         $logger->logDeleted('App\Models\Course', $course->id, $oldValues, request());
 

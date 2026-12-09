@@ -303,64 +303,40 @@
         .screen-only { display: block; }
 
         @media print {
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box !important; }
-            html, body { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; font-size: 10.5px !important; line-height: 1.5 !important; }
-            .screen-only, .gov-header, .actions, .btn-copy, #toast-copied, .gov-nav-btn, .privacy-notice, .gov-footer, .gov-footer-notice, .watermark, .status-banner, .cert-ref, .sha256 { display: none !important; }
-            .print-only { display: block !important; }
-            .gov-main { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
-            .gov-container { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
-            .credential-card { border: none !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; page-break-inside: avoid !important; break-inside: avoid !important; }
-            .card-body { padding: 0 !important; }
-
-            /* Print Header */
-            .print-header { display: flex !important; align-items: center; gap: 16px; padding: 0 0 12px 0 !important; border-bottom: 2px solid #000 !important; margin-bottom: 20px !important; }
-            .print-logo-wrap { width: 56px; height: 56px; flex-shrink: 0; }
-            .print-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-            .print-header-titles h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 800; color: #000; margin: 0; line-height: 1.2; letter-spacing: 0.01em; }
-            .print-subhead { font-size: 10px; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
-            .print-meta { font-size: 8.5px; color: #555; margin-top: 3px; line-height: 1.4; }
-
-            /* Print Record Bar */
-            .print-record { display: flex !important; align-items: center; justify-content: space-between; padding: 10px 14px !important; border: 1px solid #ccc !important; border-radius: 0 !important; margin-bottom: 20px !important; font-size: 9.5px !important; background: #fafafa !important; }
-            .rec-no { font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: #000; }
-            .rec-status { font-weight: 800; color: #000; border: 1px solid #999; padding: 3px 10px; font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; background: #fff !important; }
-            .rec-meta { color: #555; font-size: 8.5px; font-weight: 600; }
-
-            /* Sections */
-            .section { margin-bottom: 18px !important; page-break-inside: avoid !important; break-inside: avoid !important; }
-            .section h2 { font-size: 10px !important; font-weight: 800 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: #000 !important; border-bottom: 1.5px solid #000 !important; padding-bottom: 4px !important; margin-bottom: 10px !important; }
-            .section-num { background: transparent !important; border: none !important; font-size: 10px !important; min-width: auto !important; height: auto !important; padding: 0 !important; margin-right: 6px !important; font-family: var(--font-serif); font-weight: 700; }
-
-            /* Info Grid */
-            .info-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px 24px !important; }
-            .item { display: flex !important; flex-direction: column !important; gap: 3px !important; }
-            .item.span-2 { grid-column: span 2 !important; }
-            .item dt { font-size: 8px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; color: #555 !important; }
-            .item dd { font-size: 11px !important; font-weight: 600 !important; color: #000 !important; line-height: 1.4 !important; margin: 0 !important; }
-            .name { font-size: 14px !important; font-weight: 800 !important; letter-spacing: -0.01em !important; }
-            .ja-tag { font-size: 10px !important; font-weight: 600 !important; color: #333 !important; border: 1px solid #ccc !important; background: #fafafa !important; border-radius: 3px !important; padding: 1px 8px !important; display: inline-block !important; margin-top: 2px !important; }
-            .level-badge { font-size: 9px !important; font-weight: 700 !important; color: #000 !important; border: 1px solid #999 !important; background: #fff !important; border-radius: 2px !important; padding: 1px 6px !important; display: inline-block !important; margin-top: 2px !important; }
-
-            /* Attendance Table */
-            .attendance-table { width: 100% !important; border-collapse: collapse !important; margin-top: 8px !important; font-size: 11px !important; page-break-inside: avoid !important; break-inside: avoid !important; }
-            .attendance-table th { background-color: #f5f5f5 !important; color: #000 !important; font-size: 8.5px !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; padding: 8px 10px !important; border: 1px solid #ccc !important; text-align: center !important; }
-            .attendance-table td { padding: 8px 10px !important; border: 1px solid #ccc !important; text-align: center !important; color: #000 !important; }
-            .attendance-table .num { font-size: 13px !important; font-weight: 800 !important; font-family: var(--font-mono) !important; color: #000 !important; }
-            .attendance-table .badge { font-size: 8.5px !important; font-weight: 700 !important; padding: 2px 8px !important; border: 1px solid #999 !important; border-radius: 2px !important; background: #fff !important; color: #000 !important; text-transform: uppercase !important; letter-spacing: 0.03em !important; }
-
-            /* Attestation + Seal */
-            .attestation { display: grid !important; grid-template-columns: 1fr 120px !important; gap: 20px !important; align-items: center !important; padding: 14px 16px !important; border: 1px solid #ccc !important; border-radius: 0 !important; margin-top: 16px !important; page-break-inside: avoid !important; break-inside: avoid !important; background: #fafafa !important; }
-            .attestation-text { font-size: 9px !important; line-height: 1.55 !important; color: #333 !important; }
-            .attestation-text strong { color: #000 !important; font-weight: 700 !important; }
-            .attestation-meta { margin-top: 6px !important; padding-top: 6px !important; border-top: 1px dashed #ccc !important; font-size: 8px !important; color: #555 !important; display: flex !important; gap: 14px !important; flex-wrap: wrap !important; }
-            .attestation-meta code { font-family: var(--font-mono) !important; font-size: 8px !important; color: #333 !important; }
-            .seal { width: 110px !important; height: 110px !important; flex-shrink: 0 !important; margin: 0 !important; }
-            .seal svg { width: 100% !important; height: 100% !important; display: block !important; }
-
-            /* Footer note on first page */
-            .print-footer-note { margin-top: 30px !important; padding-top: 12px !important; border-top: 1px solid #ccc !important; font-size: 8px !important; color: #666 !important; text-align: center !important; line-height: 1.5 !important; }
-
-            .gov-footer { display: none !important; }
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            html, body {
+                background: #FFFFFF !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .gov-header, .gov-footer, .actions, .btn-copy, #toast-copied, .gov-nav-btn {
+                display: none !important;
+            }
+            .gov-main {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            .gov-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+            }
+            .credential-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 12px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
         }
 
         @media (max-width: 680px) {
@@ -429,32 +405,14 @@
         </div>
 
         <!-- Institutional Footer -->
-        <footer class="gov-footer">
-            <div class="gov-footer-inner">
-                <div class="gov-footer-notice">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="M9 12l2 2 4-4"/>
-                    </svg>
-                    <div>
-                        <strong>Official Verification Portal:</strong>
-                        This service validates certified records issued by {{ $school['name'] }}.
-                        Records reflect the verified archival database. For consular or diplomatic queries,
-                        contact the Registrar at <a href="mailto:{{ $school['email'] }}">{{ $school['email'] }}</a>
-                        or telephone {{ $school['phone'] }}.
-                    </div>
+        <footer class="gov-footer" style="max-width: 720px; margin-top: 18px;">
+            <div class="gov-footer-legal" style="padding: 14px 4px 4px; border-top: 1px solid var(--color-gov-border);">
+                <div>
+                    <strong>{{ $school['name'] }}</strong> &middot; Registrar: <a href="mailto:{{ $school['email'] }}" style="color: var(--color-gov-slate); text-decoration: none; font-weight: 600;">{{ $school['email'] }}</a> &middot; {{ $school['phone'] }}
                 </div>
-
-                <div class="gov-footer-legal">
-                    <div>
-                        <strong>{{ $school['name'] }}</strong> &middot; {{ $school['address'] }}
-                    </div>
-                    <div class="gov-footer-links">
-                        <span>Official Japanese Language Education Registry</span>
-                        <span class="gov-footer-divider" aria-hidden="true"></span>
-                        <a href="{{ $school['website'] ?? 'https://eminentoverseas.uk' }}" target="_blank" rel="noopener noreferrer">Website</a>
-                        <a href="{{ route('verify.form') }}">Verify Another</a>
-                    </div>
+                <div class="gov-footer-links">
+                    <a href="{{ $school['website'] ?? 'https://eminentoverseas.uk' }}" target="_blank" rel="noopener noreferrer">Website</a>
+                    <a href="{{ route('verify.form') }}">Verify Another</a>
                 </div>
             </div>
         </footer>

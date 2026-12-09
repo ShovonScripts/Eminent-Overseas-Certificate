@@ -4,14 +4,14 @@
 @section('eyebrow', 'Certificate Details')
 
 @section('topbar_actions')
-    @if ($certificate->isDraft())
+    @can('update', $certificate)
         <a class="btn btn-secondary" href="{{ route('admin.certificates.edit', $certificate) }}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
             </svg>
-            <span>Edit Draft</span>
+            <span>{{ $certificate->isDraft() ? 'Edit Draft' : 'Edit Certificate' }}</span>
         </a>
-    @endif
+    @endcan
     <a class="btn btn-secondary" href="{{ route('certificates.preview', $certificate) }}" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>

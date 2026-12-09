@@ -196,7 +196,7 @@ class CertificateController extends Controller
 
         return redirect()
             ->route('admin.certificates.index')
-            ->with('status', 'Draft certificate was deleted.');
+            ->with('status', 'Certificate was deleted.');
     }
 
     public function suggest(SuggestAttendanceRequest $request, AttendanceSuggester $suggester): JsonResponse

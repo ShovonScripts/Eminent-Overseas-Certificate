@@ -16,7 +16,8 @@ class CertificateDownloadController extends Controller
     {
         $this->authorize('download', $certificate);
 
-        $filename = ($certificate->certificate_no ?? 'certificate').'.pdf';
+        $safeNumber = str_replace(['/', '\\'], '-', (string) ($certificate->certificate_no ?? 'certificate'));
+        $filename = $safeNumber.'.pdf';
 
         if ($certificate->pdf_path && Storage::disk('local')->exists($certificate->pdf_path)) {
             return Storage::disk('local')->download($certificate->pdf_path, $filename, [

@@ -18,7 +18,7 @@ class VerificationLogController extends Controller
         $allowed = ['valid', 'revoked', 'not_found'];
 
         $logs = VerificationLog::query()
-            ->with('certificate:id,certificate_no')
+            ->with('certificate:id,certificate_no,student_name_en')
             ->when($search !== '', function ($query) use ($search): void {
                 $query->where(function ($query) use ($search): void {
                     $query->where('code_tried', 'like', "%{$search}%")

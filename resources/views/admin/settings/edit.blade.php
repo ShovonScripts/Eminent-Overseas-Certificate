@@ -25,35 +25,53 @@
                     <div class="field span-2">
                         <label for="school_name">Official School Name</label>
                         <input id="school_name" class="input" name="school_name" type="text" required
-                               value="{{ $settings['school_name'] ?? '' }}">
+                               value="{{ old('school_name', $settings['school_name'] ?? config('school.name')) }}">
                         @error('school_name')<div class="error-text">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="field span-2">
                         <label for="school_address">Campus Address</label>
-                        <textarea id="school_address" class="textarea" name="school_address" required rows="3">{{ $settings['school_address'] ?? '' }}</textarea>
+                        <textarea id="school_address" class="textarea" name="school_address" required rows="3">{{ old('school_address', $settings['school_address'] ?? config('school.address')) }}</textarea>
                         @error('school_address')<div class="error-text">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="field">
                         <label for="school_phone">Contact Phone</label>
                         <input id="school_phone" class="input" name="school_phone" type="text" required
-                               value="{{ $settings['school_phone'] ?? '' }}">
+                               value="{{ old('school_phone', $settings['school_phone'] ?? config('school.phone')) }}">
                         @error('school_phone')<div class="error-text">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="field">
                         <label for="school_email">Official Email</label>
                         <input id="school_email" class="input" name="school_email" type="email" required
-                               value="{{ $settings['school_email'] ?? '' }}">
+                               value="{{ old('school_email', $settings['school_email'] ?? config('school.email')) }}">
                         @error('school_email')<div class="error-text">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="field">
                         <label for="school_website">Website</label>
                         <input id="school_website" class="input" name="school_website" type="url"
-                               value="{{ $settings['school_website'] ?? '' }}">
+                               value="{{ old('school_website', $settings['school_website'] ?? config('school.website')) }}">
                         @error('school_website')<div class="error-text">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="field">
+                        <label for="verify_base_url">Verification Base URL</label>
+                        <input id="verify_base_url" class="input" name="verify_base_url" type="url"
+                               placeholder="{{ config('school.verify_base_url') }}"
+                               value="{{ old('verify_base_url', $settings['verify_base_url'] ?? '') }}">
+                        <div class="help">Optional override for QR verification links.</div>
+                        @error('verify_base_url')<div class="error-text">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="field span-2">
+                        <label for="number_prefix">Certificate Number Prefix</label>
+                        <input id="number_prefix" class="input" name="number_prefix" type="text" maxlength="10"
+                               placeholder="{{ config('school.number_prefix') }}"
+                               value="{{ old('number_prefix', $settings['number_prefix'] ?? '') }}">
+                        <div class="help">Max 10 characters, letters/numbers/hyphens only (e.g. EOC).</div>
+                        @error('number_prefix')<div class="error-text">{{ $message }}</div>@enderror
                     </div>
                 </div>
             </div>
@@ -69,69 +87,67 @@
 
             <div class="card-body">
                 <div class="form-grid">
-                    <div class="field">
-                        <label for="logo_path">School Logo</label>
-                        @if ($settings['logo_path'] ?? false)
-                            <div class="current-asset">
-                                <img src="{{ asset($settings['logo_path']) }}" alt="Current logo" style="max-height: 56px;">
-                                <span>Custom logo active</span>
-                            </div>
-                            <label class="check" style="margin-bottom: 6px;">
-                                <input type="checkbox" name="reset_logo" value="1">
-                                <span>Reset to default logo</span>
-                            </label>
-                        @endif
-                        <input id="logo_path" class="input" name="logo_path" type="file" accept="image/*">
-                        <div class="help">PNG or JPG, max 2MB. Recommended: 300x300px transparent PNG</div>
-                    </div>
+                    @php
+                        $assetFields = [
+                            [
+                                'key' => 'logo_path',
+                                'reset' => 'reset_logo',
+                                'label' => 'School Logo',
+                                'default' => config('school.images.logo'),
+                                'help' => 'PNG, JPG, or GIF, max 2MB. Recommended: 300x300px transparent PNG.',
+                                'resetLabel' => 'Reset to default logo',
+                            ],
+                            [
+                                'key' => 'background_path',
+                                'reset' => 'reset_background',
+                                'label' => 'A4 Certificate Border Background',
+                                'default' => config('school.images.background'),
+                                'help' => 'PNG, JPG, or GIF, max 2MB. Recommended: A4 2480x3508px portrait.',
+                                'resetLabel' => 'Reset to default border background',
+                            ],
+                            [
+                                'key' => 'divider_path',
+                                'reset' => 'reset_divider',
+                                'label' => 'Gold Header Divider',
+                                'default' => config('school.images.divider'),
+                                'help' => 'PNG, JPG, or GIF, max 2MB. Recommended: wide tapered gold line (e.g. 1400x20px).',
+                                'resetLabel' => 'Reset to default divider',
+                            ],
+                            [
+                                'key' => 'seal_path',
+                                'reset' => 'reset_seal',
+                                'label' => 'Official School Seal / Stamp',
+                                'default' => config('school.images.seal'),
+                                'help' => 'PNG, JPG, or GIF, max 2MB. Recommended: 300x300px transparent PNG.',
+                                'resetLabel' => 'Reset to default seal',
+                            ],
+                        ];
+                    @endphp
 
-                    <div class="field">
-                        <label for="background_path">A4 Certificate Border Background</label>
-                        @if ($settings['background_path'] ?? false)
-                            <div class="current-asset">
-                                <img src="{{ asset($settings['background_path']) }}" alt="Current background" style="max-height: 56px;">
-                                <span>Custom border template active</span>
-                            </div>
-                            <label class="check" style="margin-bottom: 6px;">
-                                <input type="checkbox" name="reset_background" value="1">
-                                <span>Reset to default border background</span>
-                            </label>
-                        @endif
-                        <input id="background_path" class="input" name="background_path" type="file" accept="image/*">
-                        <div class="help">PNG or JPG, max 2MB. Recommended: A4 2480x3508px portrait</div>
-                    </div>
-
-                    <div class="field">
-                        <label for="divider_path">Gold Header Divider</label>
-                        @if ($settings['divider_path'] ?? false)
-                            <div class="current-asset">
-                                <img src="{{ asset($settings['divider_path']) }}" alt="Current divider" style="max-height: 56px;">
-                                <span>Custom divider active</span>
-                            </div>
-                            <label class="check" style="margin-bottom: 6px;">
-                                <input type="checkbox" name="reset_divider" value="1">
-                                <span>Reset to default divider</span>
-                            </label>
-                        @endif
-                        <input id="divider_path" class="input" name="divider_path" type="file" accept="image/*">
-                        <div class="help">PNG, max 2MB. Recommended: wide tapered gold line (e.g. 1400x20px).</div>
-                    </div>
-
-                    <div class="field">
-                        <label for="seal_path">Official School Seal / Stamp</label>
-                        @if ($settings['seal_path'] ?? false)
-                            <div class="current-asset">
-                                <img src="{{ asset($settings['seal_path']) }}" alt="Current seal" style="max-height: 56px;">
-                                <span>Custom seal active</span>
-                            </div>
-                            <label class="check" style="margin-bottom: 6px;">
-                                <input type="checkbox" name="reset_seal" value="1">
-                                <span>Reset to default seal</span>
-                            </label>
-                        @endif
-                        <input id="seal_path" class="input" name="seal_path" type="file" accept="image/*">
-                        <div class="help">PNG or JPG, max 2MB. Recommended: 300x300px transparent PNG</div>
-                    </div>
+                    @foreach ($assetFields as $asset)
+                        @php
+                            $customPath = $settings[$asset['key']] ?? null;
+                            $previewPath = $customPath ?: $asset['default'];
+                        @endphp
+                        <div class="field">
+                            <label for="{{ $asset['key'] }}">{{ $asset['label'] }}</label>
+                            @if ($previewPath)
+                                <div class="current-asset">
+                                    <img src="{{ asset($previewPath) }}" alt="{{ $asset['label'] }} preview" style="max-height: 56px; max-width: 140px; object-fit: contain;">
+                                    <span>{{ $customPath ? 'Custom asset active' : 'Default asset active' }}</span>
+                                </div>
+                            @endif
+                            @if ($customPath)
+                                <label class="check" style="margin-bottom: 6px;">
+                                    <input type="checkbox" name="{{ $asset['reset'] }}" value="1">
+                                    <span>{{ $asset['resetLabel'] }}</span>
+                                </label>
+                            @endif
+                            <input id="{{ $asset['key'] }}" class="input" name="{{ $asset['key'] }}" type="file" accept="image/png,image/jpeg,image/gif">
+                            <div class="help">{{ $asset['help'] }}</div>
+                            @error($asset['key'])<div class="error-text">{{ $message }}</div>@enderror
+                        </div>
+                    @endforeach
                 </div>
             </div>
 

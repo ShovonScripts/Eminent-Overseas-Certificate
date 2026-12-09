@@ -35,10 +35,10 @@ class SchoolConfig
             $config['number_prefix'] = $settings['number_prefix'];
         }
 
-        $config['images']['logo'] = $settings['logo_path'] ?? ($config['images']['logo'] ?? null);
-        $config['images']['background'] = $settings['background_path'] ?? ($config['images']['background'] ?? null);
-        $config['images']['seal'] = $settings['seal_path'] ?? ($config['images']['seal'] ?? null);
-        $config['images']['divider'] = $settings['divider_path'] ?? ($config['images']['divider'] ?? public_path('images/certificate/divider.png'));
+        $config['images']['logo'] = ! empty($settings['logo_path']) ? $settings['logo_path'] : ($config['images']['logo'] ?? null);
+        $config['images']['background'] = ! empty($settings['background_path']) ? $settings['background_path'] : ($config['images']['background'] ?? null);
+        $config['images']['seal'] = ! empty($settings['seal_path']) ? $settings['seal_path'] : ($config['images']['seal'] ?? null);
+        $config['images']['divider'] = ! empty($settings['divider_path']) ? $settings['divider_path'] : ($config['images']['divider'] ?? public_path('images/certificate/divider.png'));
 
         return $config;
     }

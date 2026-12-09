@@ -2,12 +2,12 @@
 <?php $__env->startSection('eyebrow', 'Certificate Details'); ?>
 
 <?php $__env->startSection('topbar_actions'); ?>
-    <?php if($certificate->isDraft()): ?>
+    <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('update', $certificate)): ?>
         <a class="btn btn-secondary" href="<?php echo e(route('admin.certificates.edit', $certificate)); ?>">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
             </svg>
-            <span>Edit Draft</span>
+            <span><?php echo e($certificate->isDraft() ? 'Edit Draft' : 'Edit Certificate'); ?></span>
         </a>
     <?php endif; ?>
     <a class="btn btn-secondary" href="<?php echo e(route('certificates.preview', $certificate)); ?>" target="_blank" rel="noopener">

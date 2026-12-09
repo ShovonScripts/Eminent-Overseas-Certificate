@@ -228,11 +228,6 @@ class CertificateIssuer
                 $certificate->save();
 
                 $pdfPath = $this->pdf->generate($certificate);
-
-                $certificate->forceFill([
-                    'pdf_path' => $pdfPath,
-                    'pdf_sha256' => hash_file('sha256', $pdfPath),
-                ])->save();
             });
         } catch (Throwable $exception) {
             if ($pdfPath !== null && Storage::disk('local')->exists($pdfPath)) {

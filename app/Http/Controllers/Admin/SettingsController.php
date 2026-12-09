@@ -10,6 +10,7 @@ use App\Services\AdminActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class SettingsController extends Controller
@@ -38,7 +39,7 @@ class SettingsController extends Controller
             'school_email' => ['required', 'email', 'max:255'],
             'school_website' => ['nullable', 'url', 'max:255'],
             'verify_base_url' => ['nullable', 'url', 'max:255'],
-            'number_prefix' => ['nullable', 'string', 'max:10'],
+            'number_prefix' => ['nullable', 'string', 'max:10', 'regex:/^[A-Za-z0-9_-]+$/'],
             'logo_path' => ['nullable', 'file', 'image', 'mimes:png,jpg,jpeg,gif', 'max:2048'],
             'background_path' => ['nullable', 'file', 'image', 'mimes:png,jpg,jpeg,gif', 'max:2048'],
             'seal_path' => ['nullable', 'file', 'image', 'mimes:png,jpg,jpeg,gif', 'max:2048'],
@@ -58,24 +59,37 @@ class SettingsController extends Controller
 
         foreach ($resetMap as $flag => $settingKey) {
             if ($request->boolean($flag)) {
+                $this->deleteStoredAsset($oldSettings[$settingKey] ?? null);
                 Settings::where('key', $settingKey)->delete();
             }
         }
 
         Settings::flushCache();
 
+        $nullableTextKeys = ['school_website', 'verify_base_url', 'number_prefix'];
+
         foreach ($validated as $key => $value) {
-            if (array_key_exists($key, $resetMap) || $value === null) {
+            if (array_key_exists($key, $resetMap)) {
+                continue;
+            }
+
+            if ($value === null || $value === '') {
+                if (in_array($key, $nullableTextKeys, true)) {
+                    Settings::where('key', $key)->delete();
+                }
                 continue;
             }
 
             if ($value instanceof UploadedFile) {
+                $this->deleteStoredAsset($oldSettings[$key] ?? null);
                 $path = $value->store('images/certificate', 'public');
                 Settings::set($key, '/storage/'.$path);
             } else {
                 Settings::set($key, (string) $value);
             }
         }
+
+        Settings::flushCache();
 
         $newSettings = Settings::values();
 
@@ -84,5 +98,17 @@ class SettingsController extends Controller
         return redirect()
             ->route('admin.settings.edit')
             ->with('status', 'Settings updated successfully.');
+    }
+
+    private function deleteStoredAsset(?string $settingValue): void
+    {
+        if (! $settingValue || ! str_starts_with($settingValue, '/storage/')) {
+            return;
+        }
+
+        $relativePath = substr($settingValue, strlen('/storage/'));
+        if ($relativePath !== '' && Storage::disk('public')->exists($relativePath)) {
+            Storage::disk('public')->delete($relativePath);
+        }
     }
 }
