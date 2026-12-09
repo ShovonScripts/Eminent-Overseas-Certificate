@@ -50,6 +50,33 @@ final class JapaneseDate
         return "{$month}月";
     }
 
+    public static function formatHolidays(?string $text): string
+    {
+        if (blank($text)) {
+            return '—';
+        }
+
+        $parts = preg_split('/[;\n,]+/u', $text) ?: [];
+        $formatted = [];
+
+        foreach ($parts as $part) {
+            $part = trim($part);
+
+            if ($part === '') {
+                continue;
+            }
+
+            if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $part, $m)) {
+                $formatted[] = sprintf('%d年%d月%d日', (int) $m[1], (int) $m[2], (int) $m[3]);
+                continue;
+            }
+
+            $formatted[] = $part;
+        }
+
+        return $formatted !== [] ? implode('、', $formatted) : '—';
+    }
+
     public static function toCarbon(CarbonInterface|DateTimeInterface|string $date): CarbonInterface
     {
         if ($date instanceof CarbonInterface) {

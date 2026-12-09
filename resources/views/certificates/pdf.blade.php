@@ -51,7 +51,7 @@
         .page {
             position: relative;
             z-index: 1;
-            padding: 7.5mm 16mm 5mm;
+            padding: 6.5mm 16mm 4.5mm;
         }
 
         .draft-overlay {
@@ -321,7 +321,7 @@
         }
 
         .signature-space {
-            height: 7mm;
+            height: 9.5mm;
         }
 
         .signature-line {
@@ -477,7 +477,7 @@
         }
 
         .page.roomy .signature-space {
-            height: 14mm;
+            height: 15mm;
         }
 
         .page.roomy table.footer-row {
@@ -632,7 +632,7 @@
                 </tbody>
             </table>
             <div class="holidays-line">
-                <span class="holidays-label">★休校日・祝日 / School &amp; National Holidays:</span> {{ $c->national_holidays ?: '—' }}
+                <span class="holidays-label">★休校日・祝日 / School &amp; National Holidays:</span> {{ \App\Support\JapaneseDate::formatHolidays($c->national_holidays) }}
             </div>
         </div>
 

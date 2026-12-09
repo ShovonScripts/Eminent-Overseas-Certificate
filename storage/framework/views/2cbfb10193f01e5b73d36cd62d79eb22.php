@@ -51,7 +51,7 @@
         .page {
             position: relative;
             z-index: 1;
-            padding: 7.5mm 16mm 5mm;
+            padding: 6.5mm 16mm 4.5mm;
         }
 
         .draft-overlay {
@@ -321,7 +321,7 @@
         }
 
         .signature-space {
-            height: 7mm;
+            height: 9.5mm;
         }
 
         .signature-line {
@@ -477,7 +477,7 @@
         }
 
         .page.roomy .signature-space {
-            height: 14mm;
+            height: 15mm;
         }
 
         .page.roomy table.footer-row {
@@ -491,13 +491,13 @@
 </head>
 
 <body>
-    <?php if(!empty($images['background'])): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($images['background'])): ?>
     <img class="bg" src="<?php echo e($images['background']); ?>" alt="">
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
-    <?php if($draft): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($draft): ?>
     <div class="draft-overlay">DRAFT / 下書き</div>
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
     <?php
     $jaDays = $c->classDaysJapanese();
@@ -537,20 +537,20 @@
     <div class="page<?php echo e($roomySpacing ? ' roomy' : ''); ?>">
         
         <div class="header-block">
-            <?php if(!empty($images['logo'])): ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($images['logo'])): ?>
             <div class="header-logo">
                 <img src="<?php echo e($images['logo']); ?>" alt="<?php echo e($school['name']); ?>">
             </div>
-            <?php endif; ?>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             <div class="institution-name"><?php echo e($school['name']); ?></div>
             <div class="cert-title-ja">日本語学習修了証明書</div>
             <div class="cert-title-en">JAPANESE LANGUAGE COURSE COMPLETION CERTIFICATE</div>
             <div class="gold-divider-wrap">
-                <?php if(!empty($images['divider'])): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($images['divider'])): ?>
                 <img class="gold-divider-img" src="<?php echo e($images['divider']); ?>" alt="">
                 <?php else: ?>
                 <div class="gold-divider-fallback"></div>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
 
@@ -567,7 +567,7 @@
                 <tr>
                     <td class="meta-label">学生氏名 / Name:</td>
                     <td class="meta-value">
-                        <span class="student-name"><?php echo e($c->student_name_en); ?></span><?php if($c->student_name_ja): ?><span class="student-name-gap"></span>（<?php echo e($c->student_name_ja); ?>）<?php endif; ?>
+                        <span class="student-name"><?php echo e($c->student_name_en); ?></span><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($c->student_name_ja): ?><span class="student-name-gap"></span>（<?php echo e($c->student_name_ja); ?>）<?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                 </tr>
                 <tr>
@@ -586,10 +586,10 @@
                     <td class="meta-label">学習時間 / Learning Time:</td>
                     <td class="meta-value">
                         1日<?php echo e($c->hours_per_day); ?>時間 週<?php echo e($c->days_per_week); ?>日 / <?php echo e($c->hours_per_day); ?> hours a day <?php echo e($c->days_per_week); ?> days per week
-                        <?php if($classDaysJa !== '' || $classDaysEn !== ''): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($classDaysJa !== '' || $classDaysEn !== ''): ?>
                         <br><?php echo e($classDaysJa); ?> / <?php echo e($classDaysEn); ?>
 
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                 </tr>
             </table>
@@ -602,38 +602,38 @@
                 <thead>
                     <tr>
                         <th class="row-label"></th>
-                        <?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <th><?php echo e(\App\Support\JapaneseDate::month($a->month)); ?></th>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                         <th class="sum-col">合計 (Total)</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="row-label">授業時間 / Class Hour</td>
-                        <?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <td><?php echo e($a->class_hours); ?></td>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                         <td class="sum"><?php echo e($totalClassHours); ?></td>
                     </tr>
                     <tr>
                         <td class="row-label">出席時間 / Attendance Hour</td>
-                        <?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <td><?php echo e($a->attendance_hours); ?></td>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                         <td class="sum"><?php echo e($totalAttendanceHours); ?></td>
                     </tr>
                     <tr>
                         <td class="row-label">出席率 / Attendance Rate (%)</td>
-                        <?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $c->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $a): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <td><?php echo e($a->attendanceRate()); ?>%</td>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                         <td class="sum"><?php echo e($totalAttendanceRate); ?>%</td>
                     </tr>
                 </tbody>
             </table>
             <div class="holidays-line">
-                <span class="holidays-label">★休校日・祝日 / School &amp; National Holidays:</span> <?php echo e($c->national_holidays ?: '—'); ?>
+                <span class="holidays-label">★休校日・祝日 / School &amp; National Holidays:</span> <?php echo e(\App\Support\JapaneseDate::formatHolidays($c->national_holidays)); ?>
 
             </div>
         </div>
@@ -645,7 +645,7 @@
                 <tr>
                     <td class="meta-label">履修内容 / Learning Context:</td>
                     <td class="meta-value">
-                        <?php if($stackLearningContext): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($stackLearningContext): ?>
                         <?php echo e($contextJa); ?><br><?php echo e($contextEn); ?>
 
                         <?php elseif($contextJa !== '' && $contextEn !== ''): ?>
@@ -654,7 +654,7 @@
                         <?php else: ?>
                         <?php echo e($contextJa ?: $contextEn); ?>
 
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                 </tr>
                 <tr>
@@ -669,25 +669,25 @@
                     <td class="meta-label">実履修時間 / Actual Completed Hours:</td>
                     <td class="meta-value">
                         <?php echo e($totalClassHours); ?> 時間 / <?php echo e($totalClassHours); ?> Hours
-                        <?php if($c->study_start && $c->study_end): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($c->study_start && $c->study_end): ?>
                         <span class="meta-subnote">　(<?php echo e(\App\Support\JapaneseDate::range($c->study_start, $c->study_end)); ?>)</span>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                 </tr>
                 <tr>
                     <td class="meta-label">当該コース修了目標レベル / Learning Aim Level:</td>
-                    <td class="meta-value"><?php echo e($c->course->aim_level_ja); ?><?php if($c->course->aim_level_en !== $c->course->aim_level_ja): ?> / <?php echo e($c->course->aim_level_en); ?><?php endif; ?></td>
+                    <td class="meta-value"><?php echo e($c->course->aim_level_ja); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($c->course->aim_level_en !== $c->course->aim_level_ja): ?> / <?php echo e($c->course->aim_level_en); ?><?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?></td>
                 </tr>
                 <tr>
                     <td class="meta-label">使用教材 / Book Name:</td>
                     <td class="meta-value"><?php echo e($c->course->book_ja); ?> / <?php echo e($c->course->book_en); ?></td>
                 </tr>
-                <?php if($c->issued_on): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($c->issued_on): ?>
                 <tr>
                     <td class="meta-label">発行日 / Date of Issue:</td>
                     <td class="meta-value"><?php echo e(\App\Support\JapaneseDate::full($c->issued_on)); ?></td>
                 </tr>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </table>
         </div>
 
@@ -696,33 +696,33 @@
             <table class="auth-row">
                 <tr>
                     <td class="instructor-col">
-                        <?php if($leftInstructor): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($leftInstructor): ?>
                         <div class="signature-space"></div>
                         <div class="signature-line"></div>
                         <div class="instructor-name"><?php echo e($leftInstructor->name); ?></div>
                         <div class="instructor-title"><?php echo e($leftInstructor->title); ?></div>
-                        <?php if($leftInstructor->email): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($leftInstructor->email): ?>
                         <div class="instructor-mail">メール / Mail: <span class="mail-link"><?php echo e($leftInstructor->email); ?></span></div>
-                        <?php endif; ?>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                     <td class="seal-col">
-                        <?php if(!empty($images['seal'])): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($images['seal'])): ?>
                         <div class="seal-wrap">
                             <img class="seal-img" src="<?php echo e($images['seal']); ?>" alt="Official School Seal">
                         </div>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                     <td class="instructor-col">
-                        <?php if($rightInstructor): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($rightInstructor): ?>
                         <div class="signature-space"></div>
                         <div class="signature-line"></div>
                         <div class="instructor-name"><?php echo e($rightInstructor->name); ?></div>
                         <div class="instructor-title"><?php echo e($rightInstructor->title); ?></div>
-                        <?php if($rightInstructor->email): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($rightInstructor->email): ?>
                         <div class="instructor-mail">メール / Mail: <span class="mail-link"><?php echo e($rightInstructor->email); ?></span></div>
-                        <?php endif; ?>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </td>
                 </tr>
             </table>
@@ -740,16 +740,16 @@
 
                 </td>
                 <td class="footer-qr">
-                    <?php if($qrBase64): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($qrBase64): ?>
                     <div class="qr-box">
                         <img class="qr-img" src="data:image/svg+xml;base64,<?php echo e($qrBase64); ?>" alt="QR Code">
                     </div>
                     <?php else: ?>
                     <div class="qr-placeholder"></div>
-                    <?php endif; ?>
-                    <?php if($c->certificate_no): ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($c->certificate_no): ?>
                     <div class="qr-cert-no"><?php echo e($c->certificate_no); ?></div>
-                    <?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     <div class="qr-caption">Scan to verify</div>
                 </td>
             </tr>
