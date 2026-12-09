@@ -58,7 +58,7 @@ class CertificateDownloadTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_only_a_super_admin_can_revoke_or_delete(): void
+    public function test_only_a_super_admin_can_revoke_while_staff_can_delete(): void
     {
         $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
         $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
@@ -68,9 +68,9 @@ class CertificateDownloadTest extends TestCase
         $this->assertFalse($staff->can('revoke', $issued));
         $this->assertTrue($admin->can('revoke', $issued));
 
-        $this->assertFalse($staff->can('delete', $draft));
+        $this->assertTrue($staff->can('delete', $draft));
+        $this->assertTrue($staff->can('delete', $issued));
         $this->assertTrue($admin->can('delete', $draft));
-
         $this->assertTrue($admin->can('delete', $issued));
     }
 }

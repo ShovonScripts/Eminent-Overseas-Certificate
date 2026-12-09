@@ -47,7 +47,7 @@ class AdminPanelTest extends TestCase
         $this->get("/admin/certificates/{$certificate->id}/edit")->assertOk();
     }
 
-    public function test_staff_cannot_delete_or_revoke(): void
+    public function test_staff_can_delete_but_cannot_revoke(): void
     {
         $staff = User::factory()->create(['role' => User::ROLE_STAFF]);
         $issued = Certificate::factory()->issued()->create();
@@ -55,7 +55,8 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($staff);
 
-        $this->delete("/admin/certificates/{$draft->id}")->assertForbidden();
         $this->post("/admin/certificates/{$issued->id}/revoke", ['revoke_reason' => 'Mistake'])->assertForbidden();
+        $this->delete("/admin/certificates/{$draft->id}")->assertRedirect(route('admin.certificates.index'));
+        $this->assertSoftDeleted($draft);
     }
 }

@@ -285,18 +285,18 @@
                     <p class="text-muted mb-0">Revoked certificates cannot be edited or re-issued. Create a new corrected certificate if needed.</p>
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(($certificate->isDraft() || $certificate->isRevoked()) && auth()->user()?->isSuperAdmin()): ?>
+                <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('delete', $certificate)): ?>
                     <div style="height: 1px; background: var(--color-border); margin: var(--space-5) 0;"></div>
                     <form method="post" action="<?php echo e(route('admin.certificates.destroy', $certificate)); ?>"
                           onsubmit="return confirm('Delete this certificate permanently?')">
                         <?php echo csrf_field(); ?>
                         <?php echo method_field('delete'); ?>
                         <button class="btn btn-danger btn-sm" type="submit">
-                            <?php echo e($certificate->isDraft() ? 'Delete Draft Permanently' : 'Delete Revoked Certificate'); ?>
+                            <?php echo e($certificate->isDraft() ? 'Delete Draft Permanently' : ($certificate->isRevoked() ? 'Delete Revoked Certificate' : 'Delete Certificate')); ?>
 
                         </button>
                     </form>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php endif; ?>
             </div>
         </div>
     </div>

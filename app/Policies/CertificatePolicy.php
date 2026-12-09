@@ -31,7 +31,7 @@ class CertificatePolicy
 
     public function delete(User $user, Certificate $certificate): bool
     {
-        return $user->isSuperAdmin();
+        return true;
     }
 
     public function issue(User $user, Certificate $certificate): bool
