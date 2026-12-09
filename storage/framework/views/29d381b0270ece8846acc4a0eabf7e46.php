@@ -275,6 +275,14 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                         <p>Enter a start date, choose class days and hours per day. The end date updates automatically to match the course-hour target.</p>
                     </div>
                 </div>
+                <button type="button" class="btn btn-secondary btn-sm" wire:click="openScheduleGuide">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <span>নির্দেশনা (বাংলা)</span>
+                </button>
             </div>
             <div class="card-body">
                 <div class="schedule-policy-note">
@@ -800,5 +808,46 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
             </div>
         </div>
     </form>
+
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($showScheduleGuide): ?>
+        <div class="modal-overlay open" wire:click.self="closeScheduleGuide">
+            <div class="modal" style="max-width: 620px;">
+                <div class="modal-head">
+                    <h3>Study Period &amp; Schedule — ব্যবহারের নির্দেশনা</h3>
+                    <button type="button" class="modal-close" wire:click="closeScheduleGuide" aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body" style="font-size: 0.92rem; line-height: 1.7; color: #1E293B;">
+                    <p style="margin-bottom: 12px; color: #475569;">
+                        এই অংশে শিক্ষার্থীর ক্লাসের সময়সূচি পূরণ করলে কোর্সের মোট ঘণ্টা অনুযায়ী শেষ তারিখ এবং মাসভিত্তিক উপস্থিতি অটোমেটিক হিসাব হয়ে যাবে।
+                    </p>
+                    <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                        <li>
+                            <strong>১. Study Start Date (ক্লাস শুরুর তারিখ):</strong>
+                            শিক্ষার্থীর প্রথম ক্লাস যে তারিখে শুরু হয়েছিল সেটি নির্বাচন করুন।
+                        </li>
+                        <li>
+                            <strong>২. Class Hours per Day (প্রতিদিনের ক্লাস ঘণ্টা):</strong>
+                            প্রতি ক্লাসে গড়ে কত ঘণ্টা ক্লাস হয়েছে তা লিখুন (যেমন: <code>3</code> ঘণ্টা)।
+                        </li>
+                        <li>
+                            <strong>৩. Class Days (সাপ্তাহিক ক্লাসের দিন):</strong>
+                            সপ্তাহে যে দিনগুলোতে নিয়মিত ক্লাস হতো সেগুলো সিলেক্ট করুন। <strong>শুক্রবার (Friday)</strong> সাপ্তাহিক সরকারি ছুটি—বিশেষ অনুমোদিত ক্লাস না থাকলে শুক্রবার সিলেক্ট করবেন না।
+                        </li>
+                        <li>
+                            <strong>৪. Calculated End Date (স্বয়ংক্রিয় শেষ তারিখ):</strong>
+                            ওপরের তথ্য ও নির্বাচিত কোর্সের মোট ঘণ্টা (যেমন: <code>180</code> ঘণ্টা) মিলিয়ে সিস্টেম নিজেই কোর্স শেষের তারিখ হিসাব করে দেখাবে।
+                        </li>
+                        <li>
+                            <strong>৫. Public Holidays (সরকারি বা বিশেষ ছুটি — ঐচ্ছিক):</strong>
+                            পড়াশোনার সময়কালে কোনো সরকারি ছুটি বা প্রতিষ্ঠান বন্ধ থাকলে <em>“Add or edit holiday dates”</em> খুলে ক্যালেন্ডার থেকে সেই তারিখগুলোতে ক্লিক করে বাদ দিন অথবা নিচের বক্সে <code>YYYY-MM-DD;</code> ফরম্যাটে লিখুন। ছুটি বাদ দিলে শেষ তারিখ অটোমেটিক বেড়ে কোর্সের মোট ঘণ্টা পূর্ণ হবে।
+                        </li>
+                    </ol>
+                    <div class="modal-foot" style="padding: 16px 0 0; margin-top: 18px;">
+                        <button type="button" class="btn btn-primary" wire:click="closeScheduleGuide">বুঝেছি (Close)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 </div>
 <?php /**PATH C:\xampp\htdocs\2026 New Project\Eminent Overseas Certificate\resources\views/livewire/admin/certificate-form.blade.php ENDPATH**/ ?>

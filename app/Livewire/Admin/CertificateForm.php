@@ -37,6 +37,8 @@ class CertificateForm extends Component
     public string $course_id = '';
 
     // Step 3: Schedule & Holidays
+    public bool $showScheduleGuide = false;
+
     public string $study_start = '';
 
     public string $study_end = '';
@@ -173,6 +175,16 @@ class CertificateForm extends Component
         }
 
         $this->recalculateSchedule();
+    }
+
+    public function openScheduleGuide(): void
+    {
+        $this->showScheduleGuide = true;
+    }
+
+    public function closeScheduleGuide(): void
+    {
+        $this->showScheduleGuide = false;
     }
 
     public function updatedStudyStart(): void

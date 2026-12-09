@@ -48,6 +48,11 @@ class LivewireCertificateFormTest extends TestCase
             ->set('instructor_2', (string) $instructors[0]->id)
             ->assertSee('Primary and secondary instructors must be different people.')
             ->set('instructor_2', (string) $instructors[1]->id)
-            ->assertDontSee('Primary and secondary instructors must be different people.');
+            ->assertDontSee('Primary and secondary instructors must be different people.')
+            ->call('openScheduleGuide')
+            ->assertSet('showScheduleGuide', true)
+            ->assertSee('Study Period &amp; Schedule — ব্যবহারের নির্দেশনা', false)
+            ->call('closeScheduleGuide')
+            ->assertSet('showScheduleGuide', false);
     }
 }
