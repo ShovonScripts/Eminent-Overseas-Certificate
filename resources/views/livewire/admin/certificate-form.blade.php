@@ -239,7 +239,7 @@
                         <p>Enter a start date, choose class days and hours per day. The end date updates automatically to match the course-hour target.</p>
                     </div>
                 </div>
-                <button type="button" class="btn btn-secondary btn-sm" wire:click="openScheduleGuide">
+                <button type="button" class="btn btn-secondary btn-sm" style="flex-shrink: 0;" wire:click="openScheduleGuide">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"/>
                         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>

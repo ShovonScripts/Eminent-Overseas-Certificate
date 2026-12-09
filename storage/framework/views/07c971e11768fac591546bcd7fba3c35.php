@@ -46,15 +46,15 @@
                 </dl>
 
                 <div class="section-title">Learning Context & Objectives</div>
-                <?php if(empty($course->learning_context)): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(empty($course->learning_context)): ?>
                     <p class="text-muted mb-0">No context descriptions defined.</p>
                 <?php else: ?>
                     <ul class="mb-0" style="padding-left: 20px; line-height: 1.6;">
-                        <?php $__currentLoopData = $course->learning_context; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $context): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $course->learning_context; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $context): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                             <li><strong><?php echo e($context['en'] ?? ''); ?></strong> <span class="text-muted">/ <?php echo e($context['ja'] ?? ''); ?></span></li>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                     </ul>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
 
@@ -68,7 +68,7 @@
                     <a class="btn btn-secondary btn-sm" href="<?php echo e(route('admin.certificates.index', ['q' => $course->name_en])); ?>">Find Certificates</a>
                 </div>
                 <div class="card-body">
-                    <?php if($course->certificates_count > 0): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($course->certificates_count > 0): ?>
                         <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-md); padding: var(--space-4); color: #1E40AF; font-size: 0.8125rem;">
                             <strong>In Active Use:</strong> This course is currently attached to <?php echo e($course->certificates_count); ?> student certificate<?php echo e($course->certificates_count === 1 ? '' : 's'); ?>. To maintain cryptographic and historical integrity, it cannot be deleted while certificates reference it.
                         </div>
@@ -76,11 +76,11 @@
                         <div style="background: #F8FAFC; border: 1px dashed var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); color: #475569; font-size: 0.8125rem;">
                             <strong>Not Yet Enrolled:</strong> No certificates have been issued under this course yet. It can be freely edited or safely removed.
                         </div>
-                    <?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
             </div>
 
-            <?php if($course->certificates_count === 0): ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($course->certificates_count === 0): ?>
                 <div class="card">
                     <div class="card-head">
                         <div>
@@ -97,7 +97,7 @@
                         </form>
                     </div>
                 </div>
-            <?php endif; ?>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </div>
     </div>
 <?php $__env->stopSection(); ?>

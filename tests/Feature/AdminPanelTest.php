@@ -36,7 +36,8 @@ class AdminPanelTest extends TestCase
         $this->get('/admin/certificates/create')->assertOk()
             ->assertSee('Schedule Summary')
             ->assertSee('The end date updates automatically to match the course-hour target')
-            ->assertSee('Attendance rate');
+            ->assertSee('Attendance rate')
+            ->assertSee('নির্দেশনা (বাংলা)');
 
         $this->get("/admin/courses/{$course->id}")->assertOk();
         $this->get("/admin/courses/{$course->id}/edit")->assertOk();

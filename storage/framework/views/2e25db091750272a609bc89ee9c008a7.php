@@ -17,7 +17,7 @@
         </svg>
         <span>Preview PDF</span>
     </a>
-    <?php if(! $certificate->isDraft()): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(! $certificate->isDraft()): ?>
         <a class="btn btn-primary" href="<?php echo e(route('certificates.pdf', $certificate)); ?>">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -26,14 +26,14 @@
             </svg>
             <span>Download PDF</span>
         </a>
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
     <a class="btn btn-ghost" href="<?php echo e(route('admin.certificates.index')); ?>">
         &larr; Back to list
     </a>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startSection('content'); ?>
-    <?php if($certificate->isDraft()): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->isDraft()): ?>
         <div class="alert alert-warning">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
                 <circle cx="12" cy="12" r="10"/>
@@ -53,12 +53,12 @@
             </svg>
             <div>
                 <strong>Certificate Revoked:</strong> This certificate was revoked on <?php echo e($certificate->revoked_at?->format('Y-m-d H:i')); ?>.
-                <?php if($certificate->revoke_reason): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->revoke_reason): ?>
                     <div class="mt-1">Reason: <em><?php echo e($certificate->revoke_reason); ?></em></div>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
     <div class="grid-2">
         <div class="card">
@@ -73,30 +73,30 @@
                 <dl class="detail-grid">
                     <dt>Certificate No.</dt>
                     <dd>
-                        <?php if($certificate->certificate_no): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->certificate_no): ?>
                             <span class="mono" style="font-size: 1rem; color: #1E3A8A; font-weight: 700;"><?php echo e($certificate->certificate_no); ?></span>
                         <?php else: ?>
                             <span class="text-muted">Not assigned yet (Draft)</span>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </dd>
 
                     <dt>Student</dt>
                     <dd>
                         <strong style="font-size: 1rem; color: #0F172A;"><?php echo e($certificate->student_name_en); ?></strong>
-                        <?php if($certificate->student_name_ja): ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->student_name_ja): ?>
                             <div class="text-muted" style="font-size: 0.85rem;"><?php echo e($certificate->student_name_ja); ?></div>
-                        <?php endif; ?>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                         <div class="text-muted mt-1" style="font-size: 0.75rem; line-height: 1.4;">
                             DOB: <strong><?php echo e($certificate->student_date_of_birth?->format('Y-m-d')); ?></strong> | 
                             Sex: <strong><?php echo e($certificate->student_gender?->label()); ?> / <?php echo e($certificate->student_gender?->japaneseLabel()); ?></strong>
-                            <?php if($certificate->student_email): ?>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->student_email): ?>
                                 <br>Email: <?php echo e($certificate->student_email); ?>
 
-                            <?php endif; ?>
-                            <?php if($certificate->student_phone): ?>
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->student_phone): ?>
                                 | Phone: <?php echo e($certificate->student_phone); ?>
 
-                            <?php endif; ?>
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                         </div>
                     </dd>
 
@@ -118,16 +118,16 @@
                     <dt>Issue Date</dt>
                     <dd><?php echo e($certificate->issued_on?->format('Y-m-d') ?? '—'); ?></dd>
 
-                    <?php if($certificate->issued_at): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->issued_at): ?>
                         <dt>Issued At</dt>
                         <dd>
                             <?php echo e($certificate->issued_at->format('Y-m-d H:i')); ?>
 
-                            <?php if($certificate->issuedBy): ?>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->issuedBy): ?>
                                 <span class="text-muted">by <?php echo e($certificate->issuedBy->name); ?></span>
-                            <?php endif; ?>
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                         </dd>
-                    <?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </dl>
             </div>
         </div>
@@ -140,7 +140,7 @@
                 </div>
             </div>
             <div class="card-body">
-                <?php if($certificate->verification_code): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->verification_code): ?>
                     <dl class="detail-grid">
                         <dt>Verification Code</dt>
                         <dd><span class="mono" style="font-weight: 700; color: #0F172A;"><?php echo e($certificate->verification_code); ?></span></dd>
@@ -166,7 +166,7 @@
                         </svg>
                         <p class="text-muted mb-0" style="font-size: 0.8125rem;">The verification code, QR code and public URL will be generated automatically when this certificate is issued.</p>
                     </div>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
     </div>
@@ -178,7 +178,7 @@
                 <p><?php echo e($certificate->total_class_hours); ?> total class hours &middot; <?php echo e($certificate->total_attendance_hours); ?> attended &middot; <strong style="color: #059669;"><?php echo e(round((float) $certificate->attendance_rate)); ?>%</strong></p>
             </div>
         </div>
-        <?php if($certificate->attendances->isEmpty()): ?>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->attendances->isEmpty()): ?>
             <div class="empty">
                 <strong>No attendance breakdown recorded</strong>
                 <p class="text-muted">Monthly attendance hours should be configured before issuing the certificate.</p>
@@ -195,7 +195,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <?php $__currentLoopData = $certificate->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $certificate->attendances; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $attendance): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr>
                             <td><strong style="color: #0F172A;"><?php echo e($attendance->year); ?>-<?php echo e(str_pad((string) $attendance->month, 2, '0', STR_PAD_LEFT)); ?></strong></td>
                             <td class="num"><?php echo e($attendance->class_hours); ?> hrs</td>
@@ -206,11 +206,11 @@
                                 </span>
                             </td>
                         </tr>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                     </tbody>
                 </table>
             </div>
-        <?php endif; ?>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
     </div>
 
     <div class="grid-2">
@@ -222,19 +222,19 @@
                 </div>
             </div>
             <div class="card-body">
-                <?php if($certificate->instructors->isEmpty()): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->instructors->isEmpty()): ?>
                     <p class="text-muted mb-0">No instructors selected.</p>
                 <?php else: ?>
                     <dl class="detail-grid">
-                        <?php $__currentLoopData = $certificate->instructors; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $instructor): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $certificate->instructors; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $instructor): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                             <dt><?php echo e($loop->first ? 'Primary Instructor' : 'Secondary Instructor'); ?></dt>
                             <dd>
                                 <strong><?php echo e($instructor->name); ?></strong>
                                 <span class="text-muted"> / <?php echo e($instructor->title); ?></span>
                             </dd>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                     </dl>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
 
@@ -246,7 +246,7 @@
                 </div>
             </div>
             <div class="card-body">
-                <?php if($certificate->isDraft()): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($certificate->isDraft()): ?>
                     <form method="post" action="<?php echo e(route('admin.certificates.issue', $certificate)); ?>"
                           onsubmit="return confirm('Issue this certificate? A permanent certificate number, QR code and PDF will be generated, and the data becomes read-only.')">
                         <?php echo csrf_field(); ?>
@@ -260,7 +260,7 @@
                         </button>
                     </form>
                 <?php elseif($certificate->isIssued()): ?>
-                    <?php if(auth()->user()?->isSuperAdmin()): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->user()?->isSuperAdmin()): ?>
                         <form method="post" action="<?php echo e(route('admin.certificates.revoke', $certificate)); ?>"
                               onsubmit="return confirm('Revoke this certificate? The public verification page will immediately show it as revoked.')">
                             <?php echo csrf_field(); ?>
@@ -280,12 +280,12 @@
                         </form>
                     <?php else: ?>
                         <p class="text-muted mb-0">Only a Super Admin can revoke an issued certificate. Please contact your administrator if changes are required.</p>
-                    <?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 <?php else: ?>
                     <p class="text-muted mb-0">Revoked certificates cannot be edited or re-issued. Create a new corrected certificate if needed.</p>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
-                <?php if(($certificate->isDraft() || $certificate->isRevoked()) && auth()->user()?->isSuperAdmin()): ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(($certificate->isDraft() || $certificate->isRevoked()) && auth()->user()?->isSuperAdmin()): ?>
                     <div style="height: 1px; background: var(--color-border); margin: var(--space-5) 0;"></div>
                     <form method="post" action="<?php echo e(route('admin.certificates.destroy', $certificate)); ?>"
                           onsubmit="return confirm('Delete this certificate permanently?')">
@@ -296,7 +296,7 @@
 
                         </button>
                     </form>
-                <?php endif; ?>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
         </div>
     </div>
